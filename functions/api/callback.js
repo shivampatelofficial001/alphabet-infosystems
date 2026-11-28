@@ -18,21 +18,31 @@ function parseCookies(cookieHeader) {
 
 function renderMessage(status, payload) {
   const serialized = JSON.stringify(payload);
+  const statusText = status === "success"
+    ? "Authentication complete. Returning to Decap CMS..."
+    : ("Authentication error: " + (payload && payload.error ? payload.error : "Unknown error"));
   const body = `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Authenticating...</title></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Authenticating...</title></head>
 <body>
+<p id="msg">${statusText}</p>
 <script>
 (function () {
+  var openerWin = window.opener;
+  if (!openerWin) {
+    document.getElementById("msg").textContent = "Popup opener not found. Please return to /admin/ and try again.";
+    return;
+  }
   function receiveMessage(e) {
-    window.opener.postMessage(
+    openerWin.postMessage(
       "authorization:github:${status}:" + ${JSON.stringify(serialized)},
       e.origin
     );
     window.removeEventListener("message", receiveMessage, false);
+    setTimeout(function () { window.close(); }, 300);
   }
   window.addEventListener("message", receiveMessage, false);
-  window.opener.postMessage("authorizing:github", "*");
+  openerWin.postMessage("authorizing:github", "*");
 })();
 </script>
 </body>
@@ -42,6 +52,7 @@ function renderMessage(status, payload) {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-store",
+      "Cross-Origin-Opener-Policy": "unsafe-none",
       "Set-Cookie": "decap_oauth_state=; Path=/api/callback; HttpOnly; Secure; SameSite=Lax; Max-Age=0"
     }
   });

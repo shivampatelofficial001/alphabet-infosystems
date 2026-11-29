@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://shivam.alphabetinfosystems.workers.dev/sitemap.xml
+Sitemap: https://alphabet-infosystems.pages.dev/sitemap.xml

@@ -4,14 +4,15 @@
 
 ## Primary website
 
-- Website: https://shivam.alphabetinfosystems.workers.dev/
-- Services: https://shivam.alphabetinfosystems.workers.dev/services/
-- Work: https://shivam.alphabetinfosystems.workers.dev/work/
-- Geetva Enterprise case study: https://shivam.alphabetinfosystems.workers.dev/work/geetva/
-- Blog: https://shivam.alphabetinfosystems.workers.dev/blog/
-- About: https://shivam.alphabetinfosystems.workers.dev/about/
-- Contact: https://shivam.alphabetinfosystems.workers.dev/contact/
-- Sitemap: https://shivam.alphabetinfosystems.workers.dev/sitemap.xml
+- Website: https://alphabet-infosystems.pages.dev/
+- Services: https://alphabet-infosystems.pages.dev/services/
+- Work: https://alphabet-infosystems.pages.dev/work/
+- Geetva Enterprise case study: https://alphabet-infosystems.pages.dev/work/geetva/
+- Blog: https://alphabet-infosystems.pages.dev/blog/
+- About: https://alphabet-infosystems.pages.dev/about/
+- Contact: https://alphabet-infosystems.pages.dev/contact/
+- Sitemap: https://alphabet-infosystems.pages.dev/sitemap.xml
+- RSS Feed: https://alphabet-infosystems.pages.dev/feed.xml
 
 ## About
 
@@ -36,7 +37,7 @@ Automation of repetitive office workflows, including data entry, document handli
 ## Selected work
 
 ### Geetva Enterprise
-Case study: https://shivam.alphabetinfosystems.workers.dev/work/geetva/
+Case study: https://alphabet-infosystems.pages.dev/work/geetva/
 
 The case study describes website design and development for Geetva Enterprise, a precision brass and metal manufacturer in GIDC, Jamnagar, Gujarat. The published case study lists the project status as live and describes a blueprint/spec-sheet visual direction, brass-toned palette and responsive page structure.
 
@@ -57,14 +58,15 @@ Use the contact page at `/contact/` (or the contact form on the home page) to su
 
 ## Website structure
 
-- `/` — Home page: overview of services, selected work, project process, about information, client feedback, FAQs and contact form.
+- `/` — Home page: overview of services, selected work, project process, about information, working commitments, FAQs and contact form.
 - `/services/` — Services and four-stage project process.
-- `/work/` — Selected work and client feedback.
+- `/work/` — Selected work and working commitments.
 - `/work/geetva/` — Geetva Enterprise project case study.
 - `/blog/` — Technical and business software articles in English and Gujarati.
-- `/about/` — Background, key facts, client feedback and FAQs.
+- `/about/` — Background, key facts, working commitments and FAQs.
 - `/contact/` — Project enquiry form and direct contact details.
 - `/sitemap.xml` — XML sitemap.
+- `/feed.xml` — RSS 2.0 blog feed.
 - `/robots.txt` — Crawler access directives and sitemap location.
 
 ## Technical notes

@@ -7,3 +7,5 @@
 /work.html                /work/          301
 /about.html               /about/         301
 /contact.html             /contact/       301
+/blog/example-article/    /blog/          301
+/blog/example-article     /blog/          301

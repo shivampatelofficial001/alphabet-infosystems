@@ -12,7 +12,7 @@ schemaJson: |
     "name": "Shivam Patel",
     "jobTitle": "Web developer and designer",
     "url": "{{ site.url }}/",
-    "email": "mailto:shivam@alphabetinfosystems.com",
+    "email": "{{ site.email }}",
     "brand": { "@type": "Brand", "name": "Alphabet Infosystems" },
     "address": { "@type": "PostalAddress", "addressLocality": "Rajkot", "addressRegion": "Gujarat", "addressCountry": "IN" },
     "knowsAbout": ["Web design", "Web development", "ERP systems", "SaaS", "AI automation"]
@@ -201,7 +201,7 @@ schemaJson: |
           <p class="lead">Tell me what you need. I read every message and reply by email.</p>
         </div>
         <dl class="cinfo">
-          <div><dt>Email</dt><dd><a href="mailto:shivam@alphabetinfosystems.com">shivam@alphabetinfosystems.com</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
           <div data-whatsapp-item hidden>
             <dt>WhatsApp</dt>
             <dd>

@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Contact | Start a Project | Alphabet Infosystems"
-description: "Contact Shivam Patel at Alphabet Infosystems by email, WhatsApp, or project enquiry form for a written estimate."
+description: "Contact Alphabet Infosystems in Rajkot, Gujarat by email, WhatsApp, or project enquiry form to discuss your website, ERP, SaaS, or automation scope."
 activeNav: "contact"
 permalink: /contact/index.html
 ---
@@ -13,7 +13,7 @@ permalink: /contact/index.html
           <p class="lead">Tell me what you need. I read every message and reply by email.</p>
         </div>
         <dl class="cinfo">
-          <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+          {% if site.email %}<div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>{% else %}<div><dt>Response</dt><dd>Within 24 hours via form or WhatsApp</dd></div>{% endif %}
           <div data-whatsapp-item hidden>
             <dt>WhatsApp</dt>
             <dd>

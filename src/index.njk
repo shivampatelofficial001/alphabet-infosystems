@@ -1,21 +1,39 @@
 ---
 layout: layouts/base.njk
-title: "Shivam Patel | Web Developer in Rajkot | Alphabet Infosystems"
-ogTitle: "Shivam Patel | Alphabet Infosystems"
-description: "Shivam Patel designs and builds websites, ERP and SaaS systems, and AI automation from Rajkot, Gujarat, India. See the Geetva Enterprise case study."
+title: "Alphabet Infosystems | Web Developer in Rajkot, Gujarat"
+ogTitle: "Alphabet Infosystems | Web & Software Development"
+description: "Alphabet Infosystems builds business websites, custom ERP systems, SaaS products, and AI automation in Rajkot, Gujarat. View the Geetva Enterprise case study."
 activeNav: "home"
 permalink: /index.html
 schemaJson: |
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Shivam Patel",
-    "jobTitle": "Web developer and designer",
-    "url": "{{ site.url }}/",
-    "email": "{{ site.email }}",
-    "brand": { "@type": "Brand", "name": "Alphabet Infosystems" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Rajkot", "addressRegion": "Gujarat", "addressCountry": "IN" },
-    "knowsAbout": ["Web design", "Web development", "ERP systems", "SaaS", "AI automation"]
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "name": "{{ site.name }}",
+        "url": "{{ site.url }}/",
+        {% if site.email %}"email": "{{ site.email }}",{% endif %}
+        "founder": {
+          "@type": "Person",
+          "name": "{{ site.author }}",
+          "jobTitle": "Founder and Software Developer"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rajkot",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        },
+        "areaServed": "IN",
+        "knowsAbout": ["Web design", "Web development", "ERP systems", "SaaS", "AI automation"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "{{ site.name }}",
+        "url": "{{ site.url }}/"
+      }
+    ]
   }
 ---
   <section class="hero" id="home">
@@ -30,7 +48,7 @@ schemaJson: |
         <div class="hero-actions hero-late">
           <a class="btn btn-primary" href="#work">See my work</a>
           <a class="btn btn-whatsapp" href="#" data-whatsapp hidden><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp me</a>
-          <a class="btn btn-cta" href="#contact">Start a project<span class="cta-chip" aria-hidden="true"><svg class="icon"><use href="#i-up-right"/></svg></span></a>
+          <a class="btn btn-cta" href="/contact/">Start a project<span class="cta-chip" aria-hidden="true"><svg class="icon"><use href="#i-up-right"/></svg></span></a>
         </div>
       </div>
       <div class="hero-art hero-late" aria-hidden="true">
@@ -83,212 +101,15 @@ schemaJson: |
     <path class="river-highlight" data-speed="1.0" d="M0 63.6 C16.0 61.5 32.0 58.2 48 55.5 C64.0 52.8 80.0 49.4 96 47.3 C112.0 45.1 128.0 43.3 144 42.6 C160.0 41.9 176.0 42.3 192 43.1 C208.0 43.9 224.0 45.9 240 47.3 C256.0 48.7 272.0 50.7 288 51.7 C304.0 52.6 320.0 53.2 336 53.0 C352.0 52.8 368.0 51.6 384 50.5 C400.0 49.4 416.0 47.4 432 46.4 C448.0 45.3 464.0 44.2 480 44.3 C496.0 44.3 512.0 45.2 528 46.8 C544.0 48.5 560.0 51.4 576 54.1 C592.0 56.7 608.0 60.4 624 62.9 C640.0 65.5 656.0 68.2 672 69.6 C688.0 71.1 704.0 71.7 720 71.7 C736.0 71.8 752.0 70.7 768 69.9 C784.0 69.2 800.0 67.8 816 67.3 C832.0 66.9 848.0 66.7 864 67.4 C880.0 68.1 896.0 69.8 912 71.6 C928.0 73.3 944.0 76.2 960 78.2 C976.0 80.2 992.0 82.6 1008 83.6 C1024.0 84.7 1040.0 85.2 1056 84.7 C1072.0 84.1 1088.0 82.3 1104 80.5 C1120.0 78.6 1136.0 75.5 1152 73.3 C1168.0 71.0 1184.0 68.4 1200 67.0 C1216.0 65.5 1232.0 64.6 1248 64.4 C1264.0 64.1 1280.0 65.0 1296 65.6 C1312.0 66.2 1328.0 67.7 1344 68.1 C1360.0 68.5 1376.0 68.8 1392 68.1 C1408.0 67.3 1424.0 65.7 1440 63.6 C1456.0 61.5 1472.0 58.2 1488 55.5 C1504.0 52.8 1520.0 49.4 1536 47.3 C1552.0 45.1 1568.0 43.3 1584 42.6 C1600.0 41.9 1616.0 42.3 1632 43.1 C1648.0 43.9 1664.0 45.9 1680 47.3 C1696.0 48.7 1712.0 50.7 1728 51.7 C1744.0 52.6 1760.0 53.2 1776 53.0 C1792.0 52.8 1808.0 51.6 1824 50.5 C1840.0 49.4 1856.0 47.4 1872 46.4 C1888.0 45.3 1904.0 44.2 1920 44.3 C1936.0 44.3 1952.0 45.2 1968 46.8 C1984.0 48.5 2000.0 51.4 2016 54.1 C2032.0 56.7 2048.0 60.4 2064 62.9 C2080.0 65.5 2096.0 68.2 2112 69.6 C2128.0 71.1 2144.0 71.7 2160 71.7 C2176.0 71.8 2192.0 70.7 2208 69.9 C2224.0 69.2 2240.0 67.8 2256 67.3 C2272.0 66.9 2288.0 66.7 2304 67.4 C2320.0 68.1 2336.0 69.8 2352 71.6 C2368.0 73.3 2384.0 76.2 2400 78.2 C2416.0 80.2 2432.0 82.6 2448 83.6 C2464.0 84.7 2480.0 85.2 2496 84.7 C2512.0 84.1 2528.0 82.3 2544 80.5 C2560.0 78.6 2576.0 75.5 2592 73.3 C2608.0 71.0 2624.0 68.4 2640 67.0 C2656.0 65.5 2672.0 64.6 2688 64.4 C2704.0 64.1 2720.0 65.0 2736 65.6 C2752.0 66.2 2768.0 67.7 2784 68.1 C2800.0 68.5 2816.0 68.8 2832 68.1 C2848.0 67.3 2864.0 65.7 2880 63.6"/>
   </svg></div>
 
-  <section class="section sec-tight-top" id="process">
-    <div class="container process">
-      <div class="process-head">
-        <h2>How a project works</h2>
-        <p>Every project is quoted in writing before any work starts.</p>
-      </div>
-      <div class="steps-wrap">
-        <svg class="steps-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path class="track" d="" fill="none"/>
-          <path class="track-progress" d="" fill="none"/>
-          <circle class="track-dot" r="7" cx="-20" cy="-20"/>
-        </svg>
-      <ol class="steps steps-s-curve">
-        <li class="step">
-          <span class="step-num" aria-hidden="true">01</span>
-          <div class="step-content">
-            <span class="step-kicker">DISCOVERY</span>
-            <h3>Tell me what you need</h3>
-            <p>Send a short message. I reply by email and ask only what I need to know.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">02</span>
-          <div class="step-content">
-            <span class="step-kicker">CLARITY</span>
-            <h3>Get a written estimate</h3>
-            <p>You receive the scope, the price and the timeline in writing.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">03</span>
-          <div class="step-content">
-            <span class="step-kicker">COLLABORATION</span>
-            <h3>Review as it is built</h3>
-            <p>You see working pages along the way, so changes happen early.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">04</span>
-          <div class="step-content">
-            <span class="step-kicker">DELIVERY</span>
-            <h3>Launch and keep it running</h3>
-            <p>Your site or system goes live, and I stay available for updates.</p>
-          </div>
-        </li>
-      </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-paper" id="about">
+  <section class="section sec-tight-top" id="cta">
     <div class="container split">
       <div class="split-head">
-        <h2>About</h2>
+        <h2>Start a project</h2>
+        <p>Send a short message about what your business needs and receive a written estimate before any work starts.</p>
       </div>
-      <div>
-        <div class="about-copy">
-          <p>I&rsquo;m Shivam Patel, a web designer and developer based in Gujarat. Alphabet Infosystems is the name I work under.</p>
-          <p>My focus is straightforward: understand how a business works, then build a website or software that makes the next step easier for its customers and team.</p>
-        </div>
-        <dl class="facts">
-          <div><dt>Based in</dt><dd>Rajkot, Gujarat, India</dd></div>
-          <div><dt>Services</dt><dd>Websites, ERP, SaaS, AI automation</dd></div>
-          <div><dt>Languages</dt><dd>Gujarati, English</dd></div>
-        </dl>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/contact/">Contact Alphabet Infosystems</a>
+        <a class="btn btn-whatsapp" href="#" data-whatsapp hidden><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp me</a>
       </div>
-    </div>
-  </section>
-
-{% include "partials/client-commitments.njk" %}
-
-  <section class="section sec-tight-top" id="faq">
-    <div class="container split">
-      <div class="split-head">
-        <h2>Questions before you write</h2>
-        <p>Short answers to what clients usually ask first.</p>
-      </div>
-      <div class="faq">
-        <details class="faq-item">
-          <summary>How do I get a price?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
-          <p>Send me a short message about what you need. I reply with questions if something is unclear, then send a written estimate with the scope and the price. Nothing starts before you agree to it.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How long will my project take?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
-          <p>It depends on the size of the project, so I give the timeline in the written estimate instead of guessing in advance.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Can I see a project you have built?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
-          <p>Yes. Geetva Enterprise, a precision brass and metal manufacturer in Jamnagar, is live in production. <a href="/work/geetva/">Read the case study</a>.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Will my website work on a phone?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
-          <p>Yes. Every website I build is designed for small screens first and checked on a phone before it goes live.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What do you need from me to start?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
-          <p>A short description of your business and what the website or software should do. If you have a logo, photos, product details or examples you like, send them too. If you do not, we can work around it.</p>
-        </details>
-        <details class="faq-item">
-          <summary>I am not in Rajkot. Can we still work together?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
-          <p>Yes. I work by email and calls, so your location does not limit the project.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What happens after the site goes live?<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
-          <p>I stay available for updates and fixes. Ask me about ongoing support when you request the estimate.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-paper contact" id="contact" aria-labelledby="contact-title">
-    <div class="container contact-split">
-      <div class="contact-info">
-        <div>
-          <h2 id="contact-title">Start a project</h2>
-          <p class="lead">Tell me what you need. I read every message and reply by email.</p>
-        </div>
-        <dl class="cinfo">
-          <div><dt>Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
-          <div data-whatsapp-item hidden>
-            <dt>WhatsApp</dt>
-            <dd>
-              <a class="wa-logo" href="#" data-whatsapp title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-                <svg class="icon icon-fill" aria-hidden="true"><use href="#i-wa-logo"/></svg>
-              </a>
-            </dd>
-          </div>
-          <div><dt>Based in</dt><dd>Rajkot, Gujarat, India</dd></div>
-        </dl>
-        <div class="cnext">
-          <h3>What happens next</h3>
-          <ol>
-            <li>You send a short message about what you need.</li>
-            <li>I reply by email, with questions if anything is unclear.</li>
-            <li>You get a written estimate with the scope and the price. Nothing starts until you agree.</li>
-          </ol>
-        </div>
-      </div>
-
-      <form class="cform" id="contact-form" novalidate>
-        <div class="cf-body">
-          <div class="cf-row">
-            <div class="cf-field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" maxlength="80" placeholder="Your full name" autocomplete="name" required aria-describedby="name-error">
-              <p class="field-error" id="name-error"></p>
-            </div>
-            <div class="cf-field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" maxlength="254" placeholder="you@company.com" autocomplete="email" required aria-describedby="email-error">
-              <p class="field-error" id="email-error"></p>
-            </div>
-          </div>
-
-          <div class="cf-field">
-            <label for="phone">Phone <span class="cf-opt">optional</span></label>
-            <input id="phone" name="phone" type="tel" maxlength="30" inputmode="tel" placeholder="+91 98765 43210" autocomplete="tel" aria-describedby="phone-error">
-            <p class="field-error" id="phone-error"></p>
-          </div>
-
-          <div class="cf-row">
-            <div class="cf-field">
-              <label for="interest">Service <span class="cf-opt">optional</span></label>
-              <select id="interest" name="interest">
-                <option value="">Select a service</option>
-                <option>A website</option>
-                <option>An ERP system</option>
-                <option>A SaaS product</option>
-                <option>AI automation</option>
-                <option>Not sure yet</option>
-              </select>
-            </div>
-            <div class="cf-field">
-              <label for="budget">Budget <span class="cf-opt">optional</span></label>
-              <select id="budget" name="budget">
-                <option value="">Select a range</option>
-                <option>Not decided yet</option>
-                <option>Under ₹50,000</option>
-                <option>₹50,000 to ₹1,50,000</option>
-                <option>₹1,50,000 to ₹5,00,000</option>
-                <option>Above ₹5,00,000</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="cf-field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" maxlength="2000" placeholder="What does your business do, and what should this project achieve?" required aria-describedby="message-error"></textarea>
-            <p class="field-error" id="message-error"></p>
-          </div>
-
-          <div class="hp" aria-hidden="true">
-            <label>Leave this empty <input name="company" type="text" tabindex="-1" autocomplete="off"></label>
-          </div>
-
-          <div class="cf-actions">
-            <button class="btn btn-primary btn-send" type="submit"><span class="btn-label">Send message</span><svg class="icon icon-send" aria-hidden="true"><use href="#i-send"/></svg><span class="spin" aria-hidden="true"></span></button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </div>
-        </div>
-        <div class="sent" role="status" aria-live="polite">
-          <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-          <h3>Message sent</h3>
-          <p data-sent-text>Thank you. I will reply by email.</p>
-          <button class="btn btn-light" type="button" data-write-again>Write another message</button>
-        </div>
-      </form>
     </div>
   </section>

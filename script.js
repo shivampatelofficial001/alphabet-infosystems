@@ -5,7 +5,7 @@
    SETTINGS: fill these in. Anything left empty is hidden or falls back.
    ------------------------------------------------------------------ */
 var CONFIG = {
-  email: "shivam@alphabetinfosystems.com",
+  email: "",
 
   // Full Formspree endpoint. Keep this URL in one place for easy maintenance.
   // The form falls back to the visitor's email app only if this is left empty.
@@ -1066,108 +1066,6 @@ var MOTION = (function () {
       btn.style.transform = "";
     });
   });
-})();
-
-/* ---------- Client feedback: auto-rotating quotes, 5 seconds each, dots to navigate, pauses on hover/focus ---------- */
-(function () {
-  var root = document.querySelector("[data-testimonials]");
-  if (!root) { return; }
-  var section = root.closest("section") || root;
-  var slides = root.querySelectorAll("[data-fb-slide]");
-  var dots = root.querySelectorAll("[data-fb-dot]");
-  var now = root.querySelector("[data-fb-now]");
-  var stage = root.querySelector("[data-fb-stage]");
-  var DELAY = 5000;
-  var autoplay = !MOTION.reduce; // visitors who prefer reduced motion get manual navigation only
-  if (slides.length < 2 || dots.length !== slides.length) { return; }
-
-  var index = 0;
-  var anim = null;
-  var timer = null;
-  var hovering = false;
-  var focusing = false;
-  var hidden = document.hidden;
-
-  function paused() { return hovering || focusing || hidden; }
-
-  function stop() {
-    if (anim) { anim.onfinish = null; anim.cancel(); anim = null; }
-    clearTimeout(timer);
-  }
-
-  // The thin fill on the active dot is the 5 second clock; when it completes the next quote shows.
-  // Pausing pauses that same clock, so a quote always gets its full time on screen.
-  function start() {
-    stop();
-    if (!autoplay) { return; }
-    var fill = dots[index].firstElementChild.firstElementChild;
-    if (fill.animate) {
-      anim = fill.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: DELAY, easing: "linear", fill: "forwards" });
-      anim.onfinish = function () { show(index + 1); };
-      sync();
-    } else {
-      timer = setTimeout(function () { if (paused()) { start(); } else { show(index + 1); } }, DELAY);
-    }
-  }
-
-  function sync() {
-    if (!anim) { return; }
-    if (paused()) { anim.pause(); } else { anim.play(); }
-  }
-
-  function show(i) {
-    index = (i + slides.length) % slides.length;
-    for (var k = 0; k < slides.length; k++) {
-      var on = k === index;
-      slides[k].classList.toggle("is-active", on);
-      if (on) {
-        slides[k].removeAttribute("aria-hidden");
-        slides[k].removeAttribute("inert");
-        dots[k].setAttribute("aria-current", "true");
-      } else {
-        slides[k].setAttribute("aria-hidden", "true");
-        slides[k].setAttribute("inert", "");
-        dots[k].removeAttribute("aria-current");
-      }
-    }
-    if (now) { now.textContent = String(index + 1).padStart(2, "0"); }
-    start();
-  }
-
-  for (var d = 0; d < dots.length; d++) {
-    (function (n) {
-      dots[n].addEventListener("click", function () { show(n); });
-    })(d);
-  }
-
-  // Keyboard: Left/Right arrows on a focused dot move between quotes
-  for (var q = 0; q < dots.length; q++) {
-    dots[q].addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") { return; }
-      e.preventDefault();
-      show(index + (e.key === "ArrowRight" ? 1 : -1));
-      dots[index].focus();
-    });
-  }
-
-  // Hover pauses with a mouse only; on touch screens a tap would otherwise leave it paused.
-  section.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hovering = true; sync(); } });
-  section.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hovering = false; sync(); } });
-  root.addEventListener("focusin", function () { focusing = true; sync(); });
-  root.addEventListener("focusout", function () { focusing = false; sync(); });
-  document.addEventListener("visibilitychange", function () { hidden = document.hidden; sync(); });
-
-  // Swipe on touch screens
-  var startX = null;
-  stage.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
-  stage.addEventListener("touchend", function (e) {
-    if (startX === null) { return; }
-    var dx = e.changedTouches[0].clientX - startX;
-    startX = null;
-    if (Math.abs(dx) > 48) { show(index + (dx < 0 ? 1 : -1)); }
-  }, { passive: true });
-
-  show(0);
 })();
 
 /* ---------- Alpha Assist: rule-based assistant (no server, answers come from the site's own content) ---------- */

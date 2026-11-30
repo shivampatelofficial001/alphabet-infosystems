@@ -11,10 +11,13 @@
 # Decap CMS admin route requires unpkg.com, blob workers, and GitHub API access
 /admin/*
   X-Robots-Tag: noindex, nofollow
+  ! Cross-Origin-Opener-Policy
   Cross-Origin-Opener-Policy: unsafe-none
+  ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com; connect-src 'self' https://api.github.com https://github.com https://unpkg.com; worker-src 'self' blob:; child-src 'self' blob:; frame-ancestors 'none'; upgrade-insecure-requests
 
 /api/*
+  ! Cross-Origin-Opener-Policy
   Cross-Origin-Opener-Policy: unsafe-none
 
 /style.css

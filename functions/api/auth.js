@@ -21,7 +21,7 @@ export async function onRequestGet(context) {
   const authUrl = new URL("https://github.com/login/oauth/authorize");
   authUrl.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
   authUrl.searchParams.set("redirect_uri", redirectUri);
-  authUrl.searchParams.set("scope", "repo,user");
+  authUrl.searchParams.set("scope", "public_repo,read:user");
   authUrl.searchParams.set("state", state);
 
   return new Response(null, {

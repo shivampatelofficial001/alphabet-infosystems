@@ -320,6 +320,16 @@ var FormGuard = (function () {
   }
 
   function sendWithEmailApp(data) {
+    if (!CONFIG.email) {
+      setStatus("Could not send your message right now. Please try again or reach out on WhatsApp.", true);
+      setLoading(false);
+      return;
+    }
+    if (!CONFIG.email) {
+      setStatus("Could not send your message right now. Please try again or reach out on WhatsApp.", true);
+      setLoading(false);
+      return;
+    }
     var subject = "Project enquiry from " + data.name;
     var body = "Name: " + data.name + "\n" +
       "Email: " + data.email + "\n" +

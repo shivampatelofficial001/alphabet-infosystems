@@ -1,9 +1,3 @@
-/**
- * Cloudflare Pages Function: GitHub OAuth Callback for Decap CMS
- * Route: /api/callback
- * Required Environment Variables: GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET
- */
-
 function parseCookies(cookieHeader) {
   const cookies = {};
   if (!cookieHeader) { return cookies; }
@@ -16,6 +10,15 @@ function parseCookies(cookieHeader) {
   return cookies;
 }
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function renderMessage(status, payload) {
   const serialized = JSON.stringify(payload);
   const statusText = status === "success"
@@ -25,7 +28,7 @@ function renderMessage(status, payload) {
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Authenticating...</title></head>
 <body>
-<p id="msg">${statusText}</p>
+<p id="msg">${escapeHtml(statusText)}</p>
 <script>
 (function () {
   var openerWin = window.opener;
@@ -34,6 +37,9 @@ function renderMessage(status, payload) {
     return;
   }
   function receiveMessage(e) {
+    if (e.origin !== window.location.origin) {
+      return;
+    }
     openerWin.postMessage(
       "authorization:github:${status}:" + ${JSON.stringify(serialized)},
       e.origin
@@ -42,7 +48,7 @@ function renderMessage(status, payload) {
     setTimeout(function () { window.close(); }, 300);
   }
   window.addEventListener("message", receiveMessage, false);
-  openerWin.postMessage("authorizing:github", "*");
+  openerWin.postMessage("authorizing:github", window.location.origin);
 })();
 </script>
 </body>

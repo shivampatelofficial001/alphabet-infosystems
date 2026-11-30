@@ -401,7 +401,7 @@ var FormGuard = (function () {
     setStatus("", false);
 
     // Spam trap: real visitors never fill this field.
-    if (form.elements.company && form.elements.company.value) { return; }
+    if (form.elements.ai_hp_trap && form.elements.ai_hp_trap.value) { return; }
     if (!validate()) { return; }
 
     var wait = FormGuard.throttleMessage();

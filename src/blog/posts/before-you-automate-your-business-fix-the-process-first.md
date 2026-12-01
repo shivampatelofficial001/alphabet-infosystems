@@ -224,13 +224,6 @@ Whether you need a professional business website, a custom ERP system, a SaaS ap
 
 You can share your requirements and receive a written estimate covering the proposed scope, price and timeline before development begins.
 
-[Contact Alphabet Infosystems](/contact/)
 
 *Alphabet Infosystems — Delivering dependable software solutions.*
 
----
-
-### Further Reading
-
-- [Google Search Central – SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
-- [Australian Cyber Security Centre – Artificial Intelligence for Small Business](https://www.cyber.gov.au/publication/artificial-intelligence-for-small-business)

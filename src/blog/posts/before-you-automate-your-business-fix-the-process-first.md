@@ -1,10 +1,12 @@
 ---
-title: "Before You Automate Your Business, Fix the Process First"
-description: "Why fixing daily workflows matters before investing in custom ERP software, business automation, or AI—and a practical roadmap for growing businesses."
+title: Before You Automate Your Business, Fix the Process First
+description: Why fixing daily workflows matters before investing in custom ERP
+  software, business automation, or AI—and a practical roadmap for growing
+  businesses.
 date: 2026-12-01
-author: "Shivam Patel | Alphabet Infosystems"
-category: "Business Technology & Automation"
-lang: "en"
+author: Alphabet Infosystems
+category: Business Technology & Automation
+lang: en
 ---
 
 Running a business is not just about selling products or getting more customers. Behind every successful business, there are dozens of small tasks happening every day — managing inventory, preparing invoices, tracking orders, handling customer enquiries and keeping records up to date.

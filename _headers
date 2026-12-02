@@ -6,6 +6,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Embedder-Policy: credentialless
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  X-DNS-Prefetch-Control: off
+  Origin-Agent-Cluster: ?1
+  X-XSS-Protection: 0
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-tHd4qJ0R/vQfI0CbRTiL3XGSi+Tun7VhOcDbx08aLKA='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests
 
 # Decap CMS admin route requires unpkg.com, blob workers, and GitHub API access
@@ -13,6 +19,8 @@
   X-Robots-Tag: noindex, nofollow
   ! Cross-Origin-Opener-Policy
   Cross-Origin-Opener-Policy: unsafe-none
+  ! Cross-Origin-Embedder-Policy
+  ! Cross-Origin-Resource-Policy
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com; connect-src 'self' https://api.github.com https://github.com https://unpkg.com; worker-src 'self' blob:; child-src 'self' blob:; frame-ancestors 'none'; upgrade-insecure-requests
 
@@ -27,4 +35,5 @@
   Cache-Control: public, max-age=86400
 
 /assets/*
+  Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=31536000, immutable

@@ -36,7 +36,87 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@700&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  {% if schemaJson %}
+  {% if schemaType == "home" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "name": "{{ site.name }}",
+        "url": "{{ site.url }}/",
+        {% if site.email %}"email": "{{ site.email }}",{% endif %}
+        "founder": {
+          "@type": "Person",
+          "name": "{{ site.author }}",
+          "jobTitle": "Founder and Software Developer"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rajkot",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        },
+        "areaServed": "IN",
+        "knowsAbout": ["Web design", "Web development", "ERP systems", "SaaS", "AI automation"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "{{ site.name }}",
+        "url": "{{ site.url }}/"
+      }
+    ]
+  }
+  </script>
+  {% elif schemaType == "services" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "serviceType": "Web Development, ERP Systems, SaaS Products, and AI Automation",
+        "provider": {
+          "@type": "Organization",
+          "name": "{{ site.name }}",
+          "url": "{{ site.url }}/"
+        },
+        "areaServed": "IN"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "{{ site.url }}/services/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  {% elif schemaType == "geetva" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "name": "Geetva Enterprise Website Case Study",
+        "description": "Case study for Geetva Enterprise, a precision brass and metal manufacturer in GIDC Jamnagar, Gujarat.",
+        "author": { "@type": "Person", "name": "{{ site.author }}" },
+        "publisher": { "@type": "Organization", "name": "{{ site.name }}" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+          { "@type": "ListItem", "position": 2, "name": "Work", "item": "{{ site.url }}/work/" },
+          { "@type": "ListItem", "position": 3, "name": "Geetva Enterprise Case Study", "item": "{{ site.url }}/work/geetva/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  {% elif schemaJson %}
   <script type="application/ld+json">
   {{ schemaJson | safe }}
   </script>

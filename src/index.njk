@@ -5,36 +5,7 @@ ogTitle: "Alphabet Infosystems | Web & Software Development"
 description: "Alphabet Infosystems builds business websites, custom ERP systems, SaaS products, and AI automation in Rajkot, Gujarat. View the Geetva Enterprise case study."
 activeNav: "home"
 permalink: /index.html
-schemaJson: |
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ProfessionalService",
-        "name": "{{ site.name }}",
-        "url": "{{ site.url }}/",
-        {% if site.email %}"email": "{{ site.email }}",{% endif %}
-        "founder": {
-          "@type": "Person",
-          "name": "{{ site.author }}",
-          "jobTitle": "Founder and Software Developer"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Rajkot",
-          "addressRegion": "Gujarat",
-          "addressCountry": "IN"
-        },
-        "areaServed": "IN",
-        "knowsAbout": ["Web design", "Web development", "ERP systems", "SaaS", "AI automation"]
-      },
-      {
-        "@type": "WebSite",
-        "name": "{{ site.name }}",
-        "url": "{{ site.url }}/"
-      }
-    ]
-  }
+schemaType: "home"
 ---
   <section class="hero" id="home">
     <div class="hero-bg" aria-hidden="true">

@@ -29,10 +29,10 @@
   Cross-Origin-Opener-Policy: unsafe-none
 
 /style.css
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /script.js
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /assets/*
   Cross-Origin-Resource-Policy: cross-origin

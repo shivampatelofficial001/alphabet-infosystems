@@ -5,7 +5,11 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="5MBWQVotKDynGB135G6D8z1ZWz23NiwTbVZWcsb-tUM">
-  <title>{{ title or (site.name + " | " + site.tagline) }}</title>
+  {%- set pageTitle = seoTitle or title or (site.name + " | " + site.tagline) %}
+  {%- if ogType == "article" and not seoTitle and title and (site.name not in title) %}
+    {%- set pageTitle = title + " | " + site.name %}
+  {%- endif %}
+  <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ description }}">
   <meta name="author" content="{{ author or site.author }}">
   <meta name="robots" content="{{ robots or 'index,follow,max-image-preview:large' }}">
@@ -21,7 +25,7 @@
   <link rel="manifest" href="/assets/site.webmanifest">
   <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta property="og:site_name" content="{{ site.name }}">
-  <meta property="og:title" content="{{ ogTitle or title }}">
+  <meta property="og:title" content="{{ ogTitle or pageTitle }}">
   <meta property="og:description" content="{{ description }}">
   <meta property="og:url" content="{{ site.url }}{{ ogUrl or page.url }}">
   <meta property="og:image" content="{{ site.url }}{{ site.ogImage }}">
@@ -29,7 +33,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ site.ogImageAlt }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ ogTitle or title }}">
+  <meta name="twitter:title" content="{{ ogTitle or pageTitle }}">
   <meta name="twitter:description" content="{{ description }}">
   <meta name="twitter:image" content="{{ site.url }}{{ site.ogImage }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,25 +124,63 @@
   <script type="application/ld+json">
   {{ schemaJson | safe }}
   </script>
+  {% elif schemaType == "about" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+          { "@type": "ListItem", "position": 2, "name": "About", "item": "{{ site.url }}/about/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "How do I get a price?", "acceptedAnswer": { "@type": "Answer", "text": "Send me a short message about what you need. I reply with questions if something is unclear, then send a written estimate with the scope and the price. Nothing starts before you agree to it." } },
+          { "@type": "Question", "name": "How long will my project take?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the size of the project, so I give the timeline in the written estimate instead of guessing in advance." } },
+          { "@type": "Question", "name": "Can I see a project you have built?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Geetva Enterprise, a precision brass and metal manufacturer in Jamnagar, is live in production." } },
+          { "@type": "Question", "name": "Will my website work on a phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every website I build is designed for small screens first and checked on a phone before it goes live." } },
+          { "@type": "Question", "name": "What do you need from me to start?", "acceptedAnswer": { "@type": "Answer", "text": "A short description of your business and what the website or software should do. If you have a logo, photos, product details or examples you like, send them too. If you do not, we can work around it." } },
+          { "@type": "Question", "name": "I am not in Rajkot. Can we still work together?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. I work by email and calls, so your location does not limit the project." } },
+          { "@type": "Question", "name": "What happens after the site goes live?", "acceptedAnswer": { "@type": "Answer", "text": "I stay available for updates and fixes. Ask me about ongoing support when you request the estimate." } }
+        ]
+      }
+    ]
+  }
+  </script>
   {% else %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "{{ site.name }}",
-    "url": "{{ site.url }}/",
-    {% if site.email %}"email": "{{ site.email }}",{% endif %}
-    "founder": {
-      "@type": "Person",
-      "name": "{{ site.author }}"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Rajkot",
-      "addressRegion": "Gujarat",
-      "addressCountry": "IN"
-    },
-    "areaServed": "IN"
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "name": "{{ site.name }}",
+        "url": "{{ site.url }}/",
+        {% if site.email %}"email": "{{ site.email }}",{% endif %}
+        "founder": {
+          "@type": "Person",
+          "name": "{{ site.author }}"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rajkot",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        },
+        "areaServed": "IN"
+      }{% if not noCanonical and page.url and page.url != "/" %},
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+          { "@type": "ListItem", "position": 2, "name": {{ (activeNav | capitalize if activeNav else title) | dump | safe }}, "item": "{{ site.url }}{{ page.url }}" }
+        ]
+      }{% endif %}
+    ]
   }
   </script>
   {% endif %}

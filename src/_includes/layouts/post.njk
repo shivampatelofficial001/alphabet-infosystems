@@ -12,6 +12,8 @@ ogType: "article"
       "headline": {{ title | dump | safe }},
       "description": {{ description | dump | safe }},
       "datePublished": "{{ date | isoDate }}",
+      "dateModified": "{{ (updated or date) | isoDate }}",
+      "image": "{{ site.url }}{{ site.ogImage }}",
       "inLanguage": "{{ lang or 'en' }}",
       "author": {
         "@type": "Organization",
@@ -53,6 +55,18 @@ ogType: "article"
 
     <div class="case-body post-body"{% if lang == 'gu' %} lang="gu"{% endif %}>
       {{ content | safe }}
+      <div class="post-related">
+        <h2>Related reading &amp; services</h2>
+        <ul>
+          {%- for item in collections.posts %}
+          {%- if item.url != page.url %}
+          <li><a href="{{ item.url }}">{{ item.data.title }}</a></li>
+          {%- endif %}
+          {%- endfor %}
+          <li><a href="/services/">Explore web, ERP, SaaS &amp; AI automation services</a></li>
+          <li><a href="/work/geetva/">View the Geetva Enterprise case study</a></li>
+        </ul>
+      </div>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/contact/">Contact Alphabet Infosystems</a>
       </div>
